@@ -9,17 +9,24 @@ This repository provides a minimal, self-contained verification codebase scoped 
 ## Repository Structure
 
 ```text
-primorial-dilation-operator/
-├── LICENSE
+D_k-Operator/
+├── LICENSE.md
 ├── README.md
 ├── pyproject.toml
 ├── requirements.txt
-├── sripts/
+├── figures/
+│   ├── fig1_fiber_bundle_architecture.{png,pdf}
+│   ├── fig2_primorial_scaling_invariants.{png,pdf}
+│   ├── fig3_symmetry_and_kronecker_compression.{png,pdf}
+│   ├── fig4_hybrid_spectrum_and_trace_moments.{png,pdf}
+│   └── fig5_inductive_limit_and_spectral_statistics.{png,pdf}
+├── scripts/
+│   ├── generate_figures.py       # Generates the 5-figure publication suite
 │   └── reproduce_table1.py       # Reproduces Table 1 (k = 1..5) and asserts exact invariants
 ├── src/
 │   └── primorial_dilation/
 │       ├── __init__.py
-│       └── operator.py           # Core operator T_k^Herm, C_p, G_2(N_k), D_k, and CRT embeddings
+│       └── operator.py           # Core operator T_k^Herm, C_p, G_2(N_k), 2^k Kronecker block, D_k, and CRT embeddings
 └── tests/
     └── test_manuscript.py        # Verification suite (unittest & pytest compatible) for Sections II–VII
 ```
@@ -49,13 +56,27 @@ pip install -e .
 Run the full manuscript validation suite (standard library `unittest`, or `pytest` if installed):
 
 ```bash
-python -m unittest discover -s Tests -v
+python -m unittest discover -s tests -v
 ```
 
 Reproduce Table 1 ($k = 1 \dots 5$):
 
 ```bash
 python Sripts/reproduce_table1.py
+```
+
+## Figures
+​The five-figure publication suite is generated directly from the primorial_dilation library with no hardcoded curves. Generating figures requires matplotlib in addition to the NumPy-only core package:
+
+```bash
+pip install matplotlib
+python scripts/generate_figures.py
+```
+
+For a faster preview (skips the $4096 \times 4096$ double-precision diagonalization at k = 12):
+
+```bash
+python scripts/generate_figures.py --max-k 10 --formats png
 ```
 
 ## Licensing
