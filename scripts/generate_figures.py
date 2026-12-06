@@ -3,7 +3,7 @@
 Manuscript:
     Benjamin Edward Gray (2026),
     "Spectral Theory of the Primorial-Modulated Dilation Operator on
-    Continuous-Discrete Fiber Spaces."
+    Continuous-Discrete Fiber Spaces" (Version v7).
 
 Outputs (saved to --out-dir as PNG and PDF by default):
     fig1_fiber_bundle_architecture
@@ -16,7 +16,6 @@ Outputs (saved to --out-dir as PNG and PDF by default):
 from __future__ import annotations
 
 import argparse
-import itertools
 import math
 from pathlib import Path
 from typing import Sequence, Tuple
@@ -31,10 +30,6 @@ import numpy as np
 from primorial_dilation import (
     build_T_herm,
     crt_fiber_injection,
-    exact_nullity,
-    exact_rank,
-    exact_trace,
-    g2_generators,
     g2_sector_projector,
     hilbert_schmidt_resolvent_norm_sq,
     primorial,
@@ -67,7 +62,6 @@ except ImportError:
 # Consistent academic color palette
 NAVY = "#1B365D"
 TEAL = "#008080"
-AMBER = "#D97706"
 CORAL = "#C84B31"
 SLATE = "#64748B"
 LIGHT_BG = "#F8FAFC"
@@ -148,8 +142,15 @@ def make_figure_1(out_dir: Path, formats: Sequence[str]) -> None:
         lw=1.8,
     )
     ax0.add_patch(arrow)
-    ax0.text(5.75, 4.95, r"$y = \ln(x)$" + "\n" + r"$U: L^2([1,N_k]) \to L^2(\mathbb{T}_{L_k})$",
-             ha="left", va="center", fontsize=9.8, color="#1E293B")
+    ax0.text(
+        5.75,
+        4.95,
+        r"$y = \ln(x)$" + "\n" + r"$U: L^2([1,N_k]) \to L^2(\mathbb{T}_{L_k})$",
+        ha="left",
+        va="center",
+        fontsize=9.8,
+        color="#1E293B",
+    )
 
     # Base torus T_{L_k}
     torus = patches.Ellipse((5.0, 2.55), width=5.6, height=1.85, fill=False, edgecolor=TEAL, lw=2.6)
@@ -158,14 +159,15 @@ def make_figure_1(out_dir: Path, formats: Sequence[str]) -> None:
         "",
         xy=(5.55, 1.63),
         xytext=(4.45, 1.63),
-        arrowprops=dict(arrowstyle="-|>,head_length=7,head_width=4", color=TEAL, lw=2.2),
+        arrowprops=dict(arrowstyle="-|>,head_length=0.6,head_width=0.35", color=TEAL, lw=2.2),
     )
     ax0.text(5.0, 2.55, r"$D_{0,k} = -i\,\frac{d}{dy}$", ha="center", va="center", fontsize=12, color=NAVY)
     ax0.text(8.15, 2.55, r"$\mathbb{T}_{L_k}$", ha="left", va="center", fontsize=12, color=TEAL)
     ax0.text(
         5.0,
         0.65,
-        r"Base torus perimeter $L_k = \ln(N_k)$" + "\n"
+        r"Base torus perimeter $L_k = \ln(N_k)$"
+        + "\n"
         + r"$\mathcal{H}_k = L^2(\mathbb{T}_{L_k}) \otimes \mathbb{C}^{N_k}$",
         ha="center",
         va="center",
@@ -175,7 +177,7 @@ def make_figure_1(out_dir: Path, formats: Sequence[str]) -> None:
 
     # Panel (b): Exact arithmetic phase matrix T_3^Herm (30x30) + operator coupling
     ax1 = fig.add_subplot(gs[0, 1])
-    t3, n3, _ = build_T_herm(3)
+    t3, _, _ = build_T_herm(3)
     vmax = float(np.max(np.abs(t3)))
     im = ax1.imshow(t3, cmap="RdBu_r", vmin=-vmax, vmax=vmax, origin="upper", aspect="equal")
     cbar = fig.colorbar(im, ax=ax1, fraction=0.046, pad=0.04)
@@ -216,8 +218,14 @@ def make_figure_2(out_dir: Path, formats: Sequence[str]) -> None:
     # Panel (a): Active Rank vs. Coprime Sieve Nullity (log scale)
     width = 0.36
     b1 = ax0.bar(x - width / 2, ranks, width=width, color=NAVY, label=r"Active rank $\mathrm{rank}(T_k^{\mathrm{Herm}})$")
-    b2 = ax0.bar(x + width / 2, nullities, width=width, color=TEAL, alpha=0.85,
-                 label=r"Sieve nullity $\dim\ker(T_k^{\mathrm{Herm}})$")
+    b2 = ax0.bar(
+        x + width / 2,
+        nullities,
+        width=width,
+        color=TEAL,
+        alpha=0.85,
+        label=r"Sieve nullity $\dim\ker(T_k^{\mathrm{Herm}})$",
+    )
     ax0.plot(x, nks, color=SLATE, marker="o", lw=1.4, ls="--", label=r"Total fiber dimension $N_k$")
     ax0.set_yscale("log")
     ax0.set_ylim(0.7, 6000)
@@ -229,14 +237,30 @@ def make_figure_2(out_dir: Path, formats: Sequence[str]) -> None:
     ax0.legend(loc="upper left", frameon=True)
 
     for rect, val in zip(b1, ranks):
-        ax0.text(rect.get_x() + rect.get_width() / 2, val * 1.15, str(val), ha="center", va="bottom", fontsize=8.5, color=NAVY)
+        ax0.text(
+            rect.get_x() + rect.get_width() / 2,
+            val * 1.15,
+            str(val),
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            color=NAVY,
+        )
     for rect, val in zip(b2, nullities):
-        ax0.text(rect.get_x() + rect.get_width() / 2, val * 1.15, str(val), ha="center", va="bottom", fontsize=8.5, color=TEAL)
+        ax0.text(
+            rect.get_x() + rect.get_width() / 2,
+            val * 1.15,
+            str(val),
+            ha="center",
+            va="bottom",
+            fontsize=8.5,
+            color=TEAL,
+        )
 
     ax0.text(
         0.04,
         0.52,
-        r"$\dim\ker(T_k^{\mathrm{Herm}}) = \frac{N_k + \varphi(N_k)}{2} - 1\;(k \ge 2)$",
+        r"$\dim\ker(T_k^{\mathrm{Herm}}) = \frac{N_k + \varphi(N_k)}{2} - 1\;(k \geq 2)$",
         transform=ax0.transAxes,
         fontsize=9.2,
         bbox=dict(boxstyle="round,pad=0.35", facecolor=LIGHT_BG, edgecolor="#CBD5E1"),
@@ -244,7 +268,7 @@ def make_figure_2(out_dir: Path, formats: Sequence[str]) -> None:
 
     # Panel (b): Spectral radius vs. upper bound k and perimeter L_k, with binary trace
     ax1.plot(x, radii, color=CORAL, marker="o", lw=2.2, markersize=6.5, label=r"Spectral radius $\|T_k^{\mathrm{Herm}}\|_2$")
-    ax1.plot(x, ks, color=NAVY, ls="--", lw=1.7, label=r"Exact upper bound $k$ (Prop. 3.6)")
+    ax1.plot(x, ks, color=NAVY, ls="--", lw=1.7, label=r"Exact upper bound $k$ (Prop. 3.8)")
     ax1.plot(x, lks, color=TEAL, ls=":", marker="s", lw=1.8, markersize=5, label=r"Torus perimeter $L_k = \ln(N_k)$")
 
     for xi, rad, lk, tr in zip(x, radii, lks, traces):
@@ -272,7 +296,7 @@ def make_figure_2(out_dir: Path, formats: Sequence[str]) -> None:
     ax1.set_xticklabels(xlabels)
     ax1.set_ylim(0, 9.0)
     ax1.set_ylabel("Spectral Value / Torus Length")
-    ax1.set_title("(b) Spectral Bounds & Binary Gauss-Sum Trace (Thm. 3.3)", fontweight="bold")
+    ax1.set_title("(b) Spectral Bounds & Binary Gauss-Sum Trace (Thm. 3.5)", fontweight="bold")
     ax1.grid(True)
     ax1.legend(loc="upper left", frameon=True)
 
@@ -288,7 +312,7 @@ def make_figure_3(out_dir: Path, formats: Sequence[str], max_k: int) -> None:
 
     # Panel (a): Exact block-diagonalization of T_3^Herm (N_3 = 30) in G_2(30) character basis
     k_block = 3
-    t3, n3, _ = build_T_herm(k_block)
+    t3, _, _ = build_T_herm(k_block)
     # Order sectors: active (prod = +1) first, then kernel-only (prod = -1)
     sign_tuples = [(1, 1), (-1, -1), (1, -1), (-1, 1)]
     basis_cols = []
@@ -414,8 +438,10 @@ def make_figure_4(out_dir: Path, formats: Sequence[str]) -> None:
     ax0.set_xlim(0.0, 1.0)
     ax0.set_xlabel(r"Coupling parameter $\varepsilon_0$")
     ax0.set_ylabel(r"Hybrid eigenvalues $\lambda_{m,a}(\varepsilon_0)$")
-    ax0.set_title(r"(a) Hybrid Spectrum $\lambda_{m,a}(\varepsilon_0) = \frac{2\pi m}{L_2} + \varepsilon_0 \mu_a$ ($k=2$)",
-                  fontweight="bold")
+    ax0.set_title(
+        r"(a) Hybrid Spectrum $\lambda_{m,a}(\varepsilon_0) = \frac{2\pi m}{L_2} + \varepsilon_0 \mu_a$ ($k=2$)",
+        fontweight="bold",
+    )
     ax0.grid(True)
     ax0.legend(loc="upper left", frameon=True)
 
@@ -479,7 +505,15 @@ def make_figure_5(out_dir: Path, formats: Sequence[str], max_k: int) -> None:
     x_tr = np.arange(len(transitions))
     bars = ax0.bar(x_tr, residuals, width=0.52, color=NAVY, alpha=0.9)
     for bar, val in zip(bars, residuals):
-        ax0.text(bar.get_x() + bar.get_width() / 2, val + 0.03, f"{val:.3f}", ha="center", va="bottom", fontsize=9, color=NAVY)
+        ax0.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + 0.03,
+            f"{val:.3f}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            color=NAVY,
+        )
 
     ax0.set_xticks(x_tr)
     ax0.set_xticklabels([f"$k={a} \\to {b}$" for a, b in transitions])
@@ -490,7 +524,8 @@ def make_figure_5(out_dir: Path, formats: Sequence[str], max_k: int) -> None:
 
     # Annotate exact k=1 -> k=2 obstruction
     t2, _, _ = build_T_herm(2)
-    mu2_act = np.sort(np.linalg.eigvalsh(t2)[np.abs(np.linalg.eigvalsh(t2)) > 1e-10])
+    mu2_vals = np.linalg.eigvalsh(t2)
+    mu2_act = np.sort(mu2_vals[np.abs(mu2_vals) > 1e-10])
     ax0.text(
         0.04,
         0.79,
@@ -519,8 +554,25 @@ def make_figure_5(out_dir: Path, formats: Sequence[str], max_k: int) -> None:
         r_all_list.append(r_all)
         r_bulk_list.append(r_bulk)
 
-    ax1.plot(ks_stat, r_all_list, color=TEAL, marker="o", lw=2.1, markersize=6, label=r"$\langle r \rangle_{\mathrm{all}}$ (active $V_{\chi_0}$)")
-    ax1.plot(ks_stat, r_bulk_list, color=NAVY, marker="s", lw=1.9, markersize=5.5, ls="-.", label=r"$\langle r \rangle_{\mathrm{bulk}}$ (central 60%)")
+    ax1.plot(
+        ks_stat,
+        r_all_list,
+        color=TEAL,
+        marker="o",
+        lw=2.1,
+        markersize=6,
+        label=r"$\langle r \rangle_{\mathrm{all}}$ (active $V_{\chi_0}$)",
+    )
+    ax1.plot(
+        ks_stat,
+        r_bulk_list,
+        color=NAVY,
+        marker="s",
+        lw=1.9,
+        markersize=5.5,
+        ls="-.",
+        label=r"$\langle r \rangle_{\mathrm{bulk}}$ (central 60%)",
+    )
     ax1.axhline(0.5307, color=CORAL, ls="--", lw=1.5, label=r"GOE benchmark ($0.5307$)")
     ax1.axhline(0.3863, color=SLATE, ls=":", lw=1.6, label=r"Poisson benchmark ($0.3863$)")
 
