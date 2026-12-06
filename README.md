@@ -15,11 +15,11 @@ D_k-Operator/
 ├── pyproject.toml
 ├── requirements.txt
 ├── figures/
-│   ├── fig1_fiber_bundle_architecture.{png,pdf}
-│   ├── fig2_primorial_scaling_invariants.{png,pdf}
-│   ├── fig3_symmetry_and_kronecker_compression.{png,pdf}
-│   ├── fig4_hybrid_spectrum_and_trace_moments.{png,pdf}
-│   └── fig5_inductive_limit_and_spectral_statistics.{png,pdf}
+│   ├── fig1_fiber_bundle_architecture.png
+│   ├── fig2_primorial_scaling_invariants.png
+│   ├── fig3_symmetry_and_kronecker_compression.png
+│   ├── fig4_hybrid_spectrum_and_trace_moments.png
+│   └── fig5_inductive_limit_and_spectral_statistics.png
 ├── scripts/
 │   ├── generate_figures.py       # Generates the 5-figure publication suite
 │   └── reproduce_table1.py       # Reproduces Table 1 (k = 1..5) and asserts exact invariants
@@ -62,7 +62,7 @@ python -m unittest discover -s tests -v
 Reproduce Table 1 ($k = 1 \dots 5$):
 
 ```bash
-python Sripts/reproduce_table1.py
+python sripts/reproduce_table1.py
 ```
 
 ## Figures
