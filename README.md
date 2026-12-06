@@ -62,7 +62,7 @@ python -m unittest discover -s tests -v
 Reproduce Table 1 ($k = 1 \dots 5$):
 
 ```bash
-python sripts/reproduce_table1.py
+python scripts/reproduce_table1.py
 ```
 
 ## Figures
